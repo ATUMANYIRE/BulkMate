@@ -79,7 +79,8 @@ export function useAction() {
 export function ProductImage({ src, alt }: { src?: string; alt: string }) {
   const [broken, setBroken] = useState(false);
   if (!src || broken) return <div className="img placeholder" role="img" aria-label={`${alt} (no image)`}>{alt.charAt(0)}</div>;
-  return <img className="img" src={src} alt={alt} loading="lazy" referrerPolicy="no-referrer" onError={() => setBroken(true)} />;
+  // some shops publish photo links with a doubled slash that their own CDN answers with 404
+  return <img className="img" src={src.replace(/^(https?:\/\/[^/]+)\/{2,}/, '$1/')} alt={alt} loading="lazy" referrerPolicy="no-referrer" onError={() => setBroken(true)} />;
 }
 
 export const left = (g: Group) => Math.max(0, g.targetQuantity - g.committedQuantity);
