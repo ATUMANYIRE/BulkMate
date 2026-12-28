@@ -1,0 +1,25 @@
+# Production template. Every secret comes from the environment; see .env.production.example
+spring:
+  jpa:
+    show-sql: false
+bulkmate:
+  payments:
+    simulated-enabled: false
+  procurement:
+    simulated-supplier-enabled: false
+  dev:
+    enabled: false
+    seed: false
+springdoc:
+  swagger-ui:
+    enabled: ${SWAGGER_ENABLED:false}
+  api-docs:
+    enabled: ${SWAGGER_ENABLED:false}
+management:
+  endpoint:
+    health:
+      show-details: never
+logging:
+  structured:
+    json:
+      customizer: com.bulkmate.common.web.RedactingJsonCustomizer

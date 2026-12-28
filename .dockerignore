@@ -1,0 +1,12 @@
+.git
+.gradle
+build
+.idea
+.env
+.env.*
+!.env.example
+docs
+*.md
+backups
+bin
+loadtest

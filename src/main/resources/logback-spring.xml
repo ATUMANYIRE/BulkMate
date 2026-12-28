@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+  <!-- Every log line is redacted: bearer tokens, password/secret/token pairs, e-mail addresses, +phone numbers and Luhn-valid card numbers are masked. -->
+  <conversionRule conversionWord="safe" converterClass="com.bulkmate.common.web.RedactingConverter"/>
+  <!-- the empty {} after the composite is needed: without it logback 1.5 prints the next %conversion literally, so %n would not break the line -->
+  <property name="PATTERN" value="%d{HH:mm:ss.SSS} %-5level [%X{requestId:-}] %logger{36} - %safe(%msg){}%n%ex{short}"/>
+
+  <!-- local development and tests: readable lines -->
+  <springProfile name="!prod">
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+      <encoder><pattern>${PATTERN}</pattern></encoder>
+    </appender>
+  </springProfile>
+
+  <!-- production: one JSON object per line (requestId and outboxEventId come from the MDC); redaction via logging.structured.json.customizer (application-prod.yml) -->
+  <springProfile name="prod">
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+      <encoder class="org.springframework.boot.logging.logback.StructuredLogEncoder">
+        <format>logstash</format>
+      </encoder>
+    </appender>
+  </springProfile>
+
+  <root level="INFO"><appender-ref ref="CONSOLE"/></root>
+</configuration>

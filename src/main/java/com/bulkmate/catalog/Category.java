@@ -1,0 +1,18 @@
+package com.bulkmate.catalog;
+
+import com.bulkmate.common.domain.BaseEntity;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
+import java.util.UUID;
+import lombok.Getter;
+import lombok.Setter;
+
+@Entity
+@Table(name = "categories")
+@Getter
+@Setter
+public class Category extends BaseEntity {
+    private String name;
+    private String slug;
+    private UUID parentId;
+}

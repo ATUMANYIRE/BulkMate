@@ -1,0 +1,19 @@
+# Local development profile. NEVER use in production: simulated payments/suppliers, dev endpoints, seed data.
+spring:
+  datasource:
+    password: ${DATABASE_PASSWORD:bulkmate_dev_password}
+bulkmate:
+  security:
+    jwt-secret: ${JWT_SECRET:dev-only-insecure-jwt-secret-change-me-0123456789}
+    bcrypt-strength: 10
+  payments:
+    simulated-enabled: true
+    simulated-webhook-secret: ${SIMULATED_WEBHOOK_SECRET:dev-only-simulated-webhook-secret}
+  procurement:
+    simulated-supplier-enabled: true
+  dev:
+    enabled: true
+    seed: ${DEV_SEED:true}
+logging:
+  level:
+    com.bulkmate: DEBUG

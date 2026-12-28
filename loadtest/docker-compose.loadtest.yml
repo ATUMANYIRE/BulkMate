@@ -1,0 +1,9 @@
+# Overlay for LOAD TESTS ONLY (never use for anything else): throttling and e-mail verification are switched off so that a few
+# hundred synthetic users can be created from one machine, and access tokens last long enough for a whole run.
+#   docker compose -p bulkmate-load -f docker-compose.yml -f loadtest/docker-compose.loadtest.yml --env-file loadtest/.env.load up -d --build
+services:
+  app:
+    environment:
+      BULKMATE_RATELIMIT_ENABLED: "false"
+      REQUIRE_EMAIL_VERIFICATION: "false"
+      BULKMATE_SECURITY_ACCESSTTL: "3h"

@@ -1,0 +1,35 @@
+spring:
+  datasource:
+    hikari:
+      maximum-pool-size: 30
+  jpa:
+    properties:
+      hibernate:
+        generate_statistics: true     # PerformanceIT counts SQL statements per request
+bulkmate:
+  security:
+    jwt-secret: test-only-jwt-secret-0123456789-abcdefghijklmnop
+    bcrypt-strength: 4
+    require-email-verification: true
+    max-failed-logins: 5
+    mfa-encryption-key: test-only-mfa-key-0123456789-abcdefghijklmnop
+  payments:
+    simulated-enabled: true
+    simulated-webhook-secret: test-only-webhook-secret
+  procurement:
+    simulated-supplier-enabled: true
+  outbox:
+    worker-enabled: false     # tests drain the outbox explicitly (TestApi does it around every call) for determinism
+  scheduling:
+    enabled: false          # tests drive the schedulers explicitly for determinism
+  dev:
+    enabled: true
+  rate-limit:
+    enabled: false          # enabled explicitly in the rate-limit test
+  fetch:
+    trusted-hosts: 127.0.0.1     # lets tests serve stores from a local fake server; real private ranges stay blocked
+    read-timeout: 3s
+logging:
+  level:
+    root: WARN
+    com.bulkmate: WARN
